@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة لندى ❤️🌙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@1,700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #ffcc33; --pink: #ff4d6d; --glass: rgba(255, 255, 255, 0.1); }
+        
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow-x: hidden; background: #050505; font-family: 'Cairo', sans-serif; }
+
+        /* --- واجهة الدخول السحرية --- */
+        #welcome-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a0f2e 0%, #050505 100%);
+            z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 1s ease, visibility 1s;
+        }
+        .welcome-content { text-align: center; padding: 20px; animation: fadeIn 2s ease; }
+        .welcome-msg { font-family: 'Amiri', serif; font-size: 2.2rem; color: #fff; margin-bottom: 30px; text-shadow: 0 0 15px var(--pink); }
+        
+        .nada-btn {
+            background: none; border: 3px solid var(--gold); color: var(--gold);
+            padding: 15px 50px; font-size: 2rem; font-weight: 900; border-radius: 50px;
+            cursor: pointer; transition: 0.4s; box-shadow: 0 0 20px rgba(255, 204, 51, 0.4);
+            position: relative;
+        }
+        .nada-btn:hover { background: var(--gold); color: #000; box-shadow: 0 0 40px var(--gold); transform: scale(1.1); }
+        
+        .hint-text { color: #ccc; margin-top: 15px; font-size: 1.1rem; display: block; animation: bounce 1.5s infinite; }
+
+        /* --- المحتوى الأصلي (مخفي في البداية) --- */
+        #main-content { opacity: 0; transition: opacity 2s ease; background: radial-gradient(circle at center, #1a0f2e 0%, #050505 100%); min-height: 100vh; }
+        
+        .heart { position: fixed; top: -20px; color: var(--pink); font-size: 20px; z-index: 1; pointer-events: none; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); opacity: 0; } }
+
+        .container { position: relative; z-index: 10; padding: 40px 20px; text-align: center; }
+        .dedication-tag { font-family: 'Amiri', serif; font-size: 1.8rem; color: var(--pink); text-shadow: 0 0 15px var(--pink); }
+        .main-headline { font-size: clamp(2rem, 8vw, 3.5rem); font-weight: 900; color: #fff; text-shadow: 0 0 20px var(--gold); margin: 15px 0; }
+
+        .timer-grid { display: flex; justify-content: center; gap: 10px; margin: 25px auto; }
+        .timer-box { background: var(--glass); backdrop-filter: blur(20px); border: 2px solid var(--gold); border-radius: 20px; width: 75px; padding: 15px 5px; box-shadow: 0 0 20px rgba(255,204,51,0.3); color: var(--gold); }
+        .timer-box span { display: block; font-size: 1.6rem; font-weight: 900; }
+
+        .grid-layout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; max-width: 450px; margin: 30px auto; }
+        .icon-btn { background: var(--glass); border: 2px solid var(--pink); border-radius: 25px; padding: 20px; cursor: pointer; transition: 0.4s; backdrop-filter: blur(15px); text-align: center; }
+        .icon-btn:hover { transform: scale(1.1) rotate(5deg); box-shadow: 0 0 30px var(--pink); }
+        .icon-btn span { font-size: 2.5rem; }
+
+        .love-letter { background: var(--glass); border: 1px solid var(--gold); border-radius: 35px; max-width: 600px; margin: 40px auto; padding: 35px; line-height: 2; font-size: 1.25rem; color: #fff; }
+
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.97); z-index: 999; backdrop-filter: blur(15px); }
+        #msgPopup { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; width: 85%; max-width: 400px; }
+        .card-inner { background: #fff; color: #111; padding: 40px; border-radius: 35px; border: 8px solid var(--gold); text-align: center; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+
+        footer { padding: 40px; color: var(--gold); font-weight: 900; font-size: 2.2rem; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <div class="welcome-msg">رمضان قرب يا روح قلبي.. <br> ومجهزلك حاجة بسيطة تعبر عن حبي ليكِ ❤️</div>
+            <button class="nada-btn" onclick="enterSite()">نــدى</button>
+            <span class="hint-text">اضغطي على اسمك يا أغلى ندي في الدنيا 👇</span>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="container">
+            <div class="dedication-tag">بكل الحب إلى ندى ❤️</div>
+            <h1 class="main-headline">رمضان أحلى مع روح قلبي نودي 🌙🌹</h1>
+            
+            <div class="timer-grid">
+                <div class="timer-box"><span id="days">00</span>يوم</div>
+                <div class="timer-box"><span id="hours">00</span>ساعة</div>
+                <div class="timer-box"><span id="mins">00</span>دقيقة</div>
+                <div class="timer-box"><span id="secs">00</span>ثانية</div>
+            </div>
+
+            <p style="color: var(--gold); font-weight: 700; font-size: 1.2rem;">دوسي على الأيقونات دي يا نودي ✨</p>
+            
+            <div class="grid-layout">
+                <div class="icon-btn" onclick="pop(1)"><span>🏮</span></div>
+                <div class="icon-btn" onclick="pop(2)"><span>💖</span></div>
+                <div class="icon-btn" onclick="pop(3)"><span>🌙</span></div>
+                <div class="icon-btn" onclick="pop(4)"><span>🎁</span></div>
+                <div class="icon-btn" onclick="pop(5)"><span>🌸</span></div>
+                <div class="icon-btn" onclick="pop(6)"><span>💎</span></div>
+            </div>
+
+            <div class="love-letter">
+                يا ندى، رمضان ملوش طعم لو مش أنتي فيه.. وجودك هو الفانوس اللي بجد منورلي حياتي، واهتمامي بيكي وبكل تفاصيلك هو اللي بيبسطني. يا رب كل رمضان وإحنا سوا يا نودي.
+            </div>
+
+            <audio id="bgMusic" loop>
+                <source src="https://www.melody4arab.com/music/egypt/ramadan_songs/Ramadan_Gana.mp3" type="audio/mpeg">
+            </audio>
+
+            <footer>إهداء لـ نـدى ❤️</footer>
+        </div>
+    </div>
+
+    <div class="overlay" onclick="unpop()"></div>
+    <div id="msgPopup">
+        <div class="card-inner">
+            <h2 id="msgTitle" style="color: var(--pink); font-family: 'Amiri'; font-size: 2.2rem;"></h2>
+            <p id="msgBody" style="font-weight: bold; font-size: 1.3rem; line-height: 1.6;"></p>
+            <button onclick="unpop()" style="margin-top: 20px; background: var(--pink); color: #fff; border: none; padding: 12px 30px; border-radius: 15px; font-weight: 900; cursor: pointer;">رجوع</button>
+        </div>
+    </div>
+
+    <script>
+        function enterSite() {
+            // إخفاء شاشة الترحيب وإظهار الموقع وتشغيل الأغنية
+            document.getElementById('welcome-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('welcome-screen').style.visibility = 'hidden';
+                document.getElementById('main-content').style.opacity = '1';
+                var audio = document.getElementById('bgMusic');
+                audio.play();
+            }, 1000);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 400);
+
+        const content = {
+            1: ["نور رمضان", "أنتِ الفانوس اللي منورلي حياتي يا ندى دايماً."],
+            2: ["حبنا", "كل رمضان وإحنا سوا يا أغلى من الروح والقلب."],
+            3: ["وعدنا", "أوعدك نفضل سوا دايماً وفي أحسن حال يا حبيبتي."],
+            4: ["أغلى هدية", "وجودك في حياتي هو أكبر هدية شكرت ربنا عليها."],
+            5: ["رقتك", "رقتك زي نسمة رمضان الهادية يا روح قلبي نودي."],
+            6: ["الجوهرة", "أنتِ نادرة وغالية، ومكانك في قلبي ملوش بديل."]
+        };
+
+        function pop(id) {
+            document.getElementById('msgTitle').innerText = content[id][0];
+            document.getElementById('msgBody').innerText = content[id][1];
+            document.getElementById('msgPopup').style.display = 'block';
+            document.querySelector('.overlay').style.display = 'block';
+        }
+
+        function unpop() {
+            document.getElementById('msgPopup').style.display = 'none';
+            document.querySelector('.overlay').style.display = 'none';
+        }
+
+        const deadline = new Date('February 18, 2026 00:00:00').getTime();
+        setInterval(() => {
+            const gap = deadline - new Date().getTime();
+            document.getElementById('days').innerText = Math.floor(gap / 86400000);
+            document.getElementById('hours').innerText = Math.floor((gap % 86400000) / 3600000);
+            document.getElementById('mins').innerText = Math.floor((gap % 3600000) / 60000);
+            document.getElementById('secs').innerText = Math.floor((gap % 60000) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>
+
